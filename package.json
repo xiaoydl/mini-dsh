@@ -1,0 +1,18 @@
+{
+  "name": "mini-dsh",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small TypeScript agent harness built while learning deepseek-harness.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/messageTests.ts",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^5.9.0"
+  }
+}

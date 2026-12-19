@@ -1,0 +1,14 @@
+# Node
+node_modules/
+
+# TypeScript build output (runs from source; no emit)
+*.js.map
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets
+.env
