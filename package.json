@@ -8,11 +8,13 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "test": "node --test tests/messageTests.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
   }
 }

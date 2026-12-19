@@ -1,75 +1,76 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { describe, expect, it } from "vitest";
 
 import { Message } from "../src/messages.ts";
 import type { Role, ToolCall } from "../src/messages.ts";
 
-test("creates a message with role and content", () => {
-  const message = new Message("user", "hello");
+describe("Message", () => {
+  it("creates a message with role and content", () => {
+    const message = new Message("user", "hello");
 
-  assert.ok(message instanceof Message);
-  assert.equal(message.role, "user");
-  assert.equal(message.content, "hello");
-});
+    expect(message).toBeInstanceOf(Message);
+    expect(message.role).toBe("user");
+    expect(message.content).toBe("hello");
+  });
 
-test("defaults toolCalls to an empty array and callId to null", () => {
-  const message = new Message("assistant", "answer");
+  it("defaults toolCalls to an empty array and callId to null", () => {
+    const message = new Message("assistant", "answer");
 
-  assert.deepEqual(message.toolCalls, []);
-  assert.equal(message.callId, null);
-});
+    expect(message.toolCalls).toEqual([]);
+    expect(message.callId).toBeNull();
+  });
 
-test("keeps tool calls asked by an assistant message", () => {
-  const toolCalls: readonly ToolCall[] = [
-    { id: "call_1", name: "read_file", args: { path: "README.md" } },
-    { id: "call_2", name: "list_dir", args: {} },
-  ];
+  it("keeps tool calls asked by an assistant message", () => {
+    const toolCalls: readonly ToolCall[] = [
+      { id: "call_1", name: "read_file", args: { path: "README.md" } },
+      { id: "call_2", name: "list_dir", args: {} },
+    ];
 
-  const message = new Message("assistant", "", toolCalls);
+    const message = new Message("assistant", "", toolCalls);
 
-  assert.equal(message.role, "assistant");
-  assert.equal(message.content, "");
-  assert.equal(message.toolCalls, toolCalls);
-  assert.deepEqual(message.toolCalls, toolCalls);
-});
+    expect(message.role).toBe("assistant");
+    expect(message.content).toBe("");
+    expect(message.toolCalls).toBe(toolCalls);
+    expect(message.toolCalls).toEqual(toolCalls);
+  });
 
-test("keeps the callId answered by a tool message", () => {
-  const message = new Message("tool", "file contents", [], "call_1");
+  it("keeps the callId answered by a tool message", () => {
+    const message = new Message("tool", "file contents", [], "call_1");
 
-  assert.equal(message.role, "tool");
-  assert.equal(message.callId, "call_1");
-  assert.deepEqual(message.toolCalls, []);
-});
+    expect(message.role).toBe("tool");
+    expect(message.callId).toBe("call_1");
+    expect(message.toolCalls).toEqual([]);
+  });
 
-test("accepts every role", () => {
-  const roles: Role[] = ["user", "assistant", "tool"];
+  it("accepts every role", () => {
+    const roles: Role[] = ["user", "assistant", "tool"];
 
-  for (const role of roles) {
-    assert.equal(new Message(role, "content").role, role);
-  }
-});
+    for (const role of roles) {
+      expect(new Message(role, "content").role).toBe(role);
+    }
+  });
 
-test("is frozen against property changes, additions, and deletions", () => {
-  const message = new Message("user", "hello");
+  it("is frozen against property changes, additions, and deletions", () => {
+    const message = new Message("user", "hello");
 
-  assert.equal(Object.isFrozen(message), true);
-  assert.throws(() => {
-    (message as { content: string }).content = "changed";
-  }, TypeError);
-  assert.throws(() => {
-    (message as unknown as Record<string, unknown>).extra = true;
-  }, TypeError);
-  assert.throws(() => {
-    delete (message as unknown as Record<string, unknown>).content;
-  }, TypeError);
+    expect(Object.isFrozen(message)).toBe(true);
+    expect(() => {
+      (message as { content: string }).content = "changed";
+    }).toThrow(TypeError);
+    expect(() => {
+      (message as unknown as Record<string, unknown>).extra = true;
+    }).toThrow(TypeError);
+    expect(() => {
+      delete (message as unknown as Record<string, unknown>).content;
+    }).toThrow(TypeError);
 
-  assert.equal(message.content, "hello");
-  assert.equal("extra" in message, false);
-});
+    expect(message.content).toBe("hello");
+    expect("extra" in message).toBe(false);
+  });
 
-test("gives each message its own default toolCalls array", () => {
-  const first = new Message("user", "one");
-  const second = new Message("user", "two");
+  it("gives each message its own default toolCalls array", () => {
+    const first = new Message("user", "one");
+    const second = new Message("user", "two");
 
-  assert.notEqual(first.toolCalls, second.toolCalls);
+    expect(first.toolCalls).not.toBe(second.toolCalls);
+  });
 });
